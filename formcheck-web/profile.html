@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="th" data-t="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FormCheck | ข้อมูลของคุณ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="wrap nav" id="nav"></header>
+<main class="wrap">
+  <h2>ขั้นที่ 2 ข้อมูลของคุณ<u></u></h2>
+  <form class="panel" id="profileForm" novalidate>
+    <p class="mut">กรอกข้อมูลให้ครบก่อน จึงจะเข้าหน้าตรวจท่าได้ โค้ชใช้ข้อมูลนี้ปรับคำแนะนำให้เหมาะกับคุณ</p>
+    <label class="f">ชื่อเล่น<input type="text" id="nick" maxlength="30" required></label>
+    <div class="f">เป้าหมาย
+      <div class="seg" id="goalSeg">
+        <button type="button" data-g="fat">ลดไขมัน</button>
+        <button type="button" data-g="muscle">เพิ่มกล้ามเนื้อ</button>
+        <button type="button" data-g="health">สุขภาพทั่วไป</button>
+      </div>
+    </div>
+    <div class="row">
+      <label class="f">น้ำหนัก (กก.)<input type="number" id="weight" min="20" max="250" required></label>
+      <label class="f">ส่วนสูง (ซม.)<input type="number" id="height" min="100" max="230" required></label>
+    </div>
+    <label class="chk"><input type="checkbox" id="consent"> ยินยอมให้โค้ชใช้ข้อมูลนี้ในการสรุปผล (ข้อมูลอยู่ในเครื่องคุณเท่านั้น)</label>
+    <div id="err" class="err" role="alert"></div>
+    <div class="row2">
+      <button class="pill" type="submit">บันทึกและไปตรวจท่า <i>→</i></button>
+      <span class="mut" id="bmi"></span>
+    </div>
+  </form>
+</main>
+<footer>ระบบให้คำแนะนำเบื้องต้นเพื่อส่งเสริมสุขภาพเท่านั้น ไม่ใช่การวินิจฉัยหรือรักษาทางการแพทย์ หากรู้สึกเจ็บให้หยุดฝึกทันที</footer>
+<script type="module" src="js/profile.js"></script>
+</body>
+</html>

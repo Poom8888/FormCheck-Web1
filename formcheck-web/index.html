@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="th" data-t="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FormCheck | เข้าสู่ระบบ</title>
+<meta name="claude:search" content="Web app that checks exercise form from a live camera using YOLO11n-pose running in the browser. Sign in with email, fill in a profile, then get rep counts, right/wrong verdicts and a coach summary. Light and dark teal-and-navy look, like a fitness landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="wrap nav" id="nav"></header>
+<main class="wrap hero">
+  <div>
+    <h1>Form better.<br><em>Every rep.</em></h1>
+    <p>ตรวจท่าออกกำลังกายด้วยจุดข้อต่อ 17 จุดจาก YOLO11n-pose แล้วให้โค้ชสรุปว่าทำถูกหรือผิดตรงไหน เข้าสู่ระบบเพื่อเริ่มต้น</p>
+  </div>
+  <form class="panel login" id="loginForm" novalidate>
+    <div class="seg" id="authSeg">
+      <button type="button" data-m="login" class="on">เข้าสู่ระบบ</button>
+      <button type="button" data-m="register">สมัครสมาชิก</button>
+    </div>
+    <label class="f">อีเมล<input type="email" id="email" autocomplete="email" placeholder="you@example.com" required></label>
+    <label class="f">รหัสผ่าน (อย่างน้อย 6 ตัว)<input type="password" id="pw" autocomplete="current-password" required></label>
+    <label class="f hidden" id="pw2Box">ยืนยันรหัสผ่าน<input type="password" id="pw2" autocomplete="new-password"></label>
+    <div id="err" class="err" role="alert"></div>
+    <button class="pill" type="submit" id="submitBtn"><span id="submitTxt">เข้าสู่ระบบ</span> <i>→</i></button>
+    <p class="mut small">บัญชีถูกเก็บในเบราว์เซอร์เครื่องนี้เท่านั้น</p>
+  </form>
+</main>
+<footer>ระบบให้คำแนะนำเบื้องต้นเพื่อส่งเสริมสุขภาพเท่านั้น ไม่ใช่การวินิจฉัยหรือรักษาทางการแพทย์ หากรู้สึกเจ็บให้หยุดฝึกทันที</footer>
+<script type="module" src="js/login.js"></script>
+</body>
+</html>

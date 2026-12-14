@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="th" data-t="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FormCheck | เข้าสู่ระบบ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="wrap nav" id="nav"></header>
+
+<main>
+<section class="wrap" id="lab">
+  <h2>ขั้นที่ 3 ตรวจท่า<u></u></h2>
+  <div class="lab">
+    <div class="panel">
+      <div class="samples">
+        <div class="auto"><i></i><b>ตรวจจับท่าอัตโนมัติ</b><small>ตรวจสดจากกล้องของคุณ</small></div>
+      </div>
+      <div class="dz" id="camBox">กำลังเปิดกล้อง...</div>
+      <p class="mut small">ภาพจากกล้องอยู่ในเบราว์เซอร์ของคุณเท่านั้น ไม่ถูกส่งออกไปที่ใด</p>
+      <div class="row">
+        <label class="f">โมเดล
+          <select id="modelSel">
+            <option value="accurate">YOLO11s-pose (แม่นกว่า)</option>
+            <option value="fast">YOLO11n-pose (เร็วสุด)</option>
+          </select>
+        </label>
+      </div>
+      <button class="pill" id="goBtn" disabled>เริ่มตรวจท่าทางด้วย AI <i>→</i></button>
+      <button class="ghost" id="flipBtn" type="button">สลับกล้องหน้า/หลัง</button>
+      <button class="ghost hidden" id="stopBtn">หยุดและสรุปผล</button>
+      <div class="bar hidden" id="bar"><div></div></div>
+      <div id="st">กำลังโหลดโมเดล...</div>
+      <a class="mut small" href="profile.html">แก้ไขข้อมูลของคุณ</a>
+    </div>
+    <div class="panel stage">
+      <div class="view" id="view"><video id="vid" playsinline muted></video><canvas id="stage" width="640" height="480"></canvas></div>
+      <div class="ph" id="ph">พื้นที่แสดงโครงกระดูก 17 จุด<br>อนุญาตให้ใช้กล้องเพื่อเริ่ม</div>
+      <div class="hud hidden" id="hud">
+        <span id="hudState">UP</span>
+        <span>ท่า <b id="hudExercise">-</b></span>
+        <span>ถูก <b id="hudGood">0</b></span>
+        <span>ผิด <b id="hudBad">0</b></span>
+      </div>
+      <div class="al" id="alert"></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="results">
+  <h2>ผลและโค้ช<u></u></h2>
+  <div class="resgrid">
+    <aside class="prog">
+      <b>เซสชันล่าสุด</b>
+      <div class="ring" id="ring"><span id="ringTxt">–</span></div>
+      <ul>
+        <li>ท่าที่ถูกต้อง <b id="pGood">–</b></li>
+        <li>ความแม่นยำเฉลี่ย <b id="pAcc">–</b></li>
+        <li>พลังงานโดยประมาณ <b id="pKcal">–</b></li>
+        <li>เวลารวม <b id="pTime">–</b></li>
+      </ul>
+    </aside>
+    <div>
+      <div class="band" id="band">
+        <h2 id="bandTitle">สรุปเซสชัน</h2>
+        <div><b id="bTotal">–</b><small>ทั้งหมด</small></div>
+        <div><b id="bGood">–</b><small>ถูก</small></div>
+        <div><b id="bBad">–</b><small>ผิด</small></div>
+        <div><b id="bAcc">–</b><small>ความเหมือนเฉลี่ย</small></div>
+      </div>
+      <div class="tbl" id="tables"><p class="mut">ยังไม่มีผล เริ่มวิเคราะห์ท่าแรกได้ด้านบน</p></div>
+    </div>
+  </div>
+  <div class="dark coach" id="coach">
+    <div><h3>สรุปผล</h3><p id="cSum">รอผลการวิเคราะห์</p></div>
+    <div><h3>จุดที่ควรแก้</h3><ul id="cFix"><li>–</li></ul></div>
+    <div><h3>แผนฝึกครั้งถัดไป</h3><ul id="cPlan"><li>–</li></ul></div>
+  </div>
+  <h2>แชทกับโค้ช AI<u></u></h2>
+  <div class="panel chat">
+    <div class="chatlog" id="chatLog" aria-live="polite"></div>
+    <div class="chips" id="chatChips"></div>
+    <form class="chatform" id="chatForm" autocomplete="off">
+      <input type="text" id="chatInput" placeholder="พิมพ์คำถาม เช่น ผิดตรงไหน, แก้ยังไง" maxlength="200">
+      <button class="pill" type="submit">ส่ง <i>→</i></button>
+    </form>
+    <p class="mut small">โค้ช AI ให้คำแนะนำเบื้องต้นเพื่อส่งเสริมสุขภาพ ไม่ใช่การวินิจฉัยทางการแพทย์ หากเจ็บให้หยุดฝึกทันที</p>
+  </div>
+</section>
+</main>
+<footer>ระบบให้คำแนะนำเบื้องต้นเพื่อส่งเสริมสุขภาพเท่านั้น ไม่ใช่การวินิจฉัยหรือรักษาทางการแพทย์ หากรู้สึกเจ็บให้หยุดฝึกทันที</footer>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
